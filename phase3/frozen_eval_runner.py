@@ -27,7 +27,10 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from typing import Callable, Optional
 
-from frozen_eval_tasks import get_frozen_tasks
+try:
+    from phase3.frozen_eval_tasks import get_frozen_tasks
+except ImportError:
+    from frozen_eval_tasks import get_frozen_tasks
 
 
 # ---------------------------------------------------------------------------

@@ -19,12 +19,13 @@ Phase 2 integration:
     See _stub_rl_round() below for the expected interface.
 
 Usage (on Colab, after Phase 2 is ready):
-    from iteration_controller import IterationController
+    from phase3.iteration_controller import IterationController
 
     controller = IterationController(
         base_dir="/content/drive/MyDrive/self_improving_rl",
-        generate_fix_fn=your_model.generate_fix,
-        run_rl_round_fn=phase2.run_grpo_round,
+        generate_fix_fn=make_generate_fix_fn(model, tokenizer),
+        run_rl_round_fn=make_grpo_round_fn(model, tokenizer, PROJECT_DIR),
+        load_checkpoint_fn=make_load_checkpoint_fn(model),
         max_rounds=20,
     )
     controller.run()
@@ -36,10 +37,16 @@ import time
 from datetime import datetime, timezone
 from typing import Callable, Optional
 
-from checkpoint_manager import CheckpointManager
-from curriculum_manager import CurriculumManager
-from drift_detector import DriftDetector, DriftFlag
-from frozen_eval_runner import FrozenEvalRunner
+try:
+    from phase3.checkpoint_manager import CheckpointManager
+    from phase3.curriculum_manager import CurriculumManager
+    from phase3.drift_detector import DriftDetector, DriftFlag
+    from phase3.frozen_eval_runner import FrozenEvalRunner
+except ImportError:
+    from checkpoint_manager import CheckpointManager
+    from curriculum_manager import CurriculumManager
+    from drift_detector import DriftDetector, DriftFlag
+    from frozen_eval_runner import FrozenEvalRunner
 
 
 # ---------------------------------------------------------------------------
@@ -66,6 +73,9 @@ class IterationController:
         generate_fix_fn:    function(prompt: str) -> str — Phase 2's inference function
         run_rl_round_fn:    function(round_number, task_weights, checkpoint_path) -> RLRoundResult
                             STUB until Phase 2 is ready — see _stub_rl_round()
+        load_checkpoint_fn: optional function(checkpoint_path: str) -> None
+                            Restores LoRA weights into the live model on ROLLBACK.
+                            Wire to phase2.make_load_checkpoint_fn(model).
         max_rounds:         stop after this many RL rounds
         human_gate_fn:      optional callable() -> bool for human sign-off on large model promotions
                             If None, human gate is skipped (fine for 1B model)
@@ -74,19 +84,21 @@ class IterationController:
 
     def __init__(
         self,
-        base_dir:         str,
-        generate_fix_fn:  Optional[Callable] = None,
-        run_rl_round_fn:  Optional[Callable] = None,
-        max_rounds:       int = 20,
-        human_gate_fn:    Optional[Callable] = None,
-        verbose:          bool = True,
+        base_dir:            str,
+        generate_fix_fn:     Optional[Callable] = None,
+        run_rl_round_fn:     Optional[Callable] = None,
+        load_checkpoint_fn:  Optional[Callable] = None,
+        max_rounds:          int = 20,
+        human_gate_fn:       Optional[Callable] = None,
+        verbose:             bool = True,
     ):
-        self.base_dir        = base_dir
-        self.generate_fix_fn = generate_fix_fn
-        self.run_rl_round_fn = run_rl_round_fn or self._stub_rl_round
-        self.max_rounds      = max_rounds
-        self.human_gate_fn   = human_gate_fn
-        self.verbose         = verbose
+        self.base_dir           = base_dir
+        self.generate_fix_fn    = generate_fix_fn
+        self.run_rl_round_fn    = run_rl_round_fn or self._stub_rl_round
+        self.load_checkpoint_fn = load_checkpoint_fn
+        self.max_rounds         = max_rounds
+        self.human_gate_fn      = human_gate_fn
+        self.verbose            = verbose
 
         # Sub-components
         self.checkpoint_mgr  = CheckpointManager(base_dir=base_dir)
@@ -234,6 +246,26 @@ class IterationController:
                 self._consecutive_rollbacks += 1
                 if rolled_back:
                     self._print(f"  ↩ Rolled back to: {rolled_back['checkpoint_id']}")
+                    # Restore LoRA weights into the live model so generate_fix
+                    # and the next GRPO round do not keep rejected adapters.
+                    path = rolled_back.get("path")
+                    if path and self.load_checkpoint_fn is not None:
+                        try:
+                            self.load_checkpoint_fn(path)
+                            self._print(f"  ↩ Restored live model from: {path}")
+                        except Exception as e:
+                            self._print(f"  ⚠ Failed to restore adapter weights: {e}")
+                            self._log("rollback_load_error", {
+                                "round": rnd,
+                                "path": path,
+                                "error": str(e),
+                            })
+                    elif path and self.load_checkpoint_fn is None:
+                        self._print(
+                            "  ⚠ Registry rolled back but load_checkpoint_fn is None — "
+                            "live model still holds rejected weights until next "
+                            "run_rl_round_fn(checkpoint_path=best)."
+                        )
                 else:
                     self._print(f"  ↩ No previous best; retaining current checkpoint.")
 

@@ -16,14 +16,16 @@ Sections:
 
 CRITICAL DESIGN CONSTRAINT
 --------------------------
-The verifier is imported from phase3_controller, NOT redefined here.
+The verifier is imported from phase3.frozen_eval_runner, NOT redefined here.
 Training reward and frozen-eval reward must be computed by identical code —
 if they drift apart, you are optimising one metric and measuring another,
 and every drift signal in Phase 3 becomes meaningless.
 
 Usage (Colab, wired to Phase 3):
-    from phase2_grpo import make_grpo_round_fn
-    from phase3_controller import IterationController
+    from phase2.Phase2_grpo import (
+        make_grpo_round_fn, make_generate_fix_fn, make_load_checkpoint_fn,
+    )
+    from phase3.iteration_controller import IterationController
 
     run_round = make_grpo_round_fn(model=model, tokenizer=tokenizer,
                                    base_dir=PROJECT_DIR)
@@ -32,12 +34,13 @@ Usage (Colab, wired to Phase 3):
         base_dir=PROJECT_DIR,
         generate_fix_fn=make_generate_fix_fn(model, tokenizer),
         run_rl_round_fn=run_round,
+        load_checkpoint_fn=make_load_checkpoint_fn(model),
         max_rounds=20,
     )
     controller.run()
 
 Standalone test (no GPU — exercises §1–§5 only):
-    python3 phase2_grpo.py
+    python3 -m phase2.Phase2_grpo
 """
 
 import json
@@ -50,7 +53,47 @@ import tempfile
 from typing import Callable, Optional
 
 # Shared verifier — single source of truth for reward computation.
-from phase3_controller import _verify, _extract_code
+from phase3.frozen_eval_runner import _verify, _extract_code
+
+
+# ============================================================
+# Adapter checkpoint load (shared by GRPO round + controller rollback)
+# ============================================================
+
+def load_lora_checkpoint(model, checkpoint_path: str, verbose: bool = True) -> None:
+    """
+    Load LoRA adapter weights from disk into the live PEFT model in-place.
+
+    Used at the start of each GRPO round (honour checkpoint_path from the
+    controller) and on ROLLBACK so generate_fix / the next round share the
+    restored best adapter. Does not replace the model object — closures that
+    captured `model` keep working.
+    """
+    if not checkpoint_path:
+        return
+    if not os.path.isdir(checkpoint_path):
+        raise FileNotFoundError(
+            f"LoRA checkpoint not found: {checkpoint_path}"
+        )
+
+    from peft import set_peft_model_state_dict
+    from peft.utils import load_peft_weights
+
+    weights = load_peft_weights(checkpoint_path)
+    set_peft_model_state_dict(model, weights)
+    if verbose:
+        print(f"  [GRPO] Loaded LoRA weights from {checkpoint_path}")
+
+
+def make_load_checkpoint_fn(model, verbose: bool = True) -> Callable:
+    """
+    Build load_checkpoint_fn(path) for IterationController on ROLLBACK.
+    Same in-place load as run_grpo_round uses for checkpoint_path.
+    """
+    def load_checkpoint_fn(checkpoint_path: str) -> None:
+        load_lora_checkpoint(model, checkpoint_path, verbose=verbose)
+
+    return load_checkpoint_fn
 
 
 # ============================================================
@@ -582,6 +625,10 @@ def make_grpo_round_fn(
     def run_grpo_round(round_number: int, task_weights: dict,
                        checkpoint_path: Optional[str]) -> dict:
         global _PROMPT_TO_TASK
+
+        # 0. Resume from the controller's best adapter (PROMOTE / ROLLBACK)
+        if checkpoint_path:
+            load_lora_checkpoint(model, checkpoint_path, verbose=verbose)
 
         # 1. Sample this round's tasks according to the curriculum
         sampled = sampler.sample(tasks_per_round, task_weights)

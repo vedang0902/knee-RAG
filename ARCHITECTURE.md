@@ -34,7 +34,7 @@ A local LLM that learns to fix code bugs and resolve production issues, combinin
                     │   single source of truth       │
                     └───────────────────────────────┘
                                     │
-                                    ▼
+                                    ▼ 
                     ┌───────────────────────────────┐
                     │   BASE MODEL + LoRA ADAPTER    │
                     │   Gemma E2B (frozen) + sticky  │
@@ -164,7 +164,7 @@ Every generated task must satisfy two conditions or it's discarded:
 1. **The original seed passes 100% of its own tests** — a seed that fails its own tests is broken, not a task.
 2. **The mutated code fails at least one test** — a mutation that leaves all tests green isn't a bug; the test suite just doesn't cover it. Keeping it would teach the model that "change nothing" earns full reward.
 
-This caught a real case in testing: a `Stack.peek()` mutation (`items[-1]` → `items[0]`) that passed all tests because the suite only ever peeked single-element stacks. Discarded automatically.
+This caught a real case in testing: a `Stack.peek()` mutation (`items[-1]` → `items[0]`) that passed all tests because the suite only ever peeked singllle-element stacks. Discarded automatically.
 
 ### GRPO configuration (T4 defaults)
 
