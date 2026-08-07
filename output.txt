@@ -1,0 +1,240 @@
+Stack::index_last — tests still pass, discarded
+
+[TaskBank] Built 13 validated tasks (easy=4, medium=5, hard=4)
+[TaskBank] Discarded 1 candidates during validation
+
+============================================================
+  Starting RSI loop from round 6
+  Max rounds: 10
+============================================================
+
+
+────────────────────────────────────────────────────────────
+  ROUND 6
+────────────────────────────────────────────────────────────
+
+[Step 1/4] Running RL round 6...
+  [GRPO] Loaded LoRA weights from /content/drive/MyDrive/self_improving_rl/checkpoints/adapter_round_001
+  [GRPO] Round 6: sampled 16 tasks {'easy': 1, 'medium': 11, 'hard': 4}
+Filter: 100%
+ 16/16 [00:00<00:00, 259.51 examples/s]
+processor_config.json: 100%
+ 1.69k/1.69k [00:00<00:00, 97.9kB/s]
+[transformers] The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'eos_token_id': 1, 'bos_token_id': 2, 'pad_token_id': 0}.
+ [30/30 42:09, Epoch 7/8]
+Step	Training Loss
+1	-0.037393
+2	-0.381812
+3	-0.087251
+4	-0.041707
+5	-0.031214
+6	-0.077490
+7	-0.073879
+8	0.024786
+9	-0.126878
+10	-0.040056
+11	0.113758
+12	-0.027810
+13	0.043093
+14	0.046282
+15	0.132380
+16	0.094902
+17	-0.007118
+18	-0.056653
+19	-0.109680
+20	-0.085089
+21	-0.112181
+22	-0.087381
+23	0.000057
+24	0.093282
+25	0.031340
+26	0.000122
+27	-0.015289
+28	0.043550
+29	0.000375
+30	-0.058919
+  [GRPO] reward=0.4586 kl=0.0027 var=0.0785 (30 steps logged)
+[CheckpointManager] Registered round_006 | train_reward=0.4586 | kl=0.0027
+
+[Step 2/4] Running frozen eval...
+
+[FrozenEvalRunner] Running 10 frozen eval tasks...
+  [01/10] frozen_001 (easy) ... [transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+[transformers] Caching is incompatible with gradient checkpointing in Gemma4TextDecoderLayer. Setting `past_key_values=None`.
+0.00
+  [02/10] frozen_002 (easy) ... 0.00
+  [03/10] frozen_003 (easy) ... 0.00
+  [04/10] frozen_004 (easy) ... 0.00
+  [05/10] frozen_005 (medium) ... 0.00
+  [06/10] frozen_006 (medium) ... 0.00
+  [07/10] frozen_007 (medium) ... 0.00
+  [08/10] frozen_008 (medium) ... 0.00
+  [09/10] frozen_009 (hard) ... 0.00
+  [10/10] frozen_010 (hard) ... 0.00
+
+───────────────────────────────────────────────────────
+  Frozen Eval Results
+  Composite score: 0.0000
+───────────────────────────────────────────────────────
+  easy      score=0.0000  passed=0/4
+  medium    score=0.0000  passed=0/4
+  hard      score=0.0000  passed=0/2
+───────────────────────────────────────────────────────
+
+[FrozenEvalRunner] Logged to /content/drive/MyDrive/self_improving_rl/logs/frozen_eval_log.jsonl
+[CheckpointManager] Updated round_006 frozen_eval_score=0.0000
+[CurriculumManager] [stagnation] easy: improvement=0.0000 < 0.005 for 2 rounds → weight 1.500 → 2.250
+[CurriculumManager] [stagnation] medium: improvement=0.0000 < 0.005 for 2 rounds → weight 2.250 → 3.375
+[CurriculumManager] [stagnation] hard: improvement=0.0000 < 0.005 for 2 rounds → weight 3.000 → 4.500
+[CurriculumManager] Round 6 recorded. Phase=1 | Weights={'easy': 2.25, 'medium': 3.375, 'hard': 4.5}
+
+[Step 3/4] ✓ No drift detected
+
+[Step 4/4] Checkpoint promotion decision...
+  Decision: ROLLBACK — Frozen eval improvement +0.0000 < required 0.01
+[CheckpointManager] ↩ Rolled back to best: round_001
+  ↩ Rolled back to: round_001
+  [GRPO] Loaded LoRA weights from /content/drive/MyDrive/self_improving_rl/checkpoints/adapter_round_001
+  ↩ Restored live model from: /content/drive/MyDrive/self_improving_rl/checkpoints/adapter_round_001
+
+────────────────────────────────────────────────────────────
+  Checkpoint Registry Summary
+  Base dir:   /content/drive/MyDrive/self_improving_rl
+  Best:       round_001
+  Current:    round_001
+────────────────────────────────────────────────────────────
+  ID              Train R       KL  FrozenEval  Promoted
+────────────────────────────────────────────────────────────
+  round_001        0.2865   0.0022      0.0000         ✓
+  round_002        0.3912   0.0012      0.0000          
+  round_003        0.4677   0.0024      0.0000          
+  round_004        0.4536   0.0011      0.0000          
+  round_005        0.5690   0.0007      0.0000          
+  round_006        0.4586   0.0027      0.0000          
+────────────────────────────────────────────────────────────
+
+
+────────────────────────────────────────────────────────────
+  ROUND 7
+────────────────────────────────────────────────────────────
+
+[Step 1/4] Running RL round 7...
+  [GRPO] Loaded LoRA weights from /content/drive/MyDrive/self_improving_rl/checkpoints/adapter_round_001
+  [GRPO] Round 7: sampled 16 tasks {'easy': 4, 'medium': 5, 'hard': 7}
+Filter: 100%
+ 16/16 [00:00<00:00, 634.41 examples/s]
+ [30/30 41:39, Epoch 7/8]
+Step	Training Loss
+1	-0.000000
+2	-0.344959
+3	-0.030681
+4	-0.175602
+5	0.000000
+6	-0.042343
+7	-0.063416
+8	-0.131520
+9	0.000008
+10	-0.005893
+11	-0.032885
+12	-0.154077
+13	-0.258589
+14	-0.101402
+15	0.000042
+16	0.058084
+17	0.000007
+18	0.093234
+19	-0.096442
+20	-0.010014
+21	-0.044211
+22	-0.057432
+23	0.000113
+24	-0.038546
+25	-0.059107
+26	0.018714
+27	0.000011
+28	0.024052
+29	0.042051
+30	-0.032879
+  [GRPO] reward=0.3631 kl=0.0016 var=0.0685 (30 steps logged)
+[CheckpointManager] Registered round_007 | train_reward=0.3631 | kl=0.0016
+
+[Step 2/4] Running frozen eval...
+
+[FrozenEvalRunner] Running 10 frozen eval tasks...
+  [01/10] frozen_001 (easy) ... 0.00
+  [02/10] frozen_002 (easy) ... 0.00
+  [03/10] frozen_003 (easy) ... 0.00
+  [04/10] frozen_004 (easy) ... 0.00
+  [05/10] frozen_005 (medium) ... 0.00
+  [06/10] frozen_006 (medium) ... 0.00
+  [07/10] frozen_007 (medium) ... 0.00
+  [08/10] frozen_008 (medium) ... 0.00
+  [09/10] frozen_009 (hard) ... 0.00
+  [10/10] frozen_010 (hard) ... 0.00
+
+───────────────────────────────────────────────────────
+  Frozen Eval Results
+  Composite score: 0.0000
+───────────────────────────────────────────────────────
+  easy      score=0.0000  passed=0/4
+  medium    score=0.0000  passed=0/4
+  hard      score=0.0000  passed=0/2
+───────────────────────────────────────────────────────
+
+[FrozenEvalRunner] Logged to /content/drive/MyDrive/self_improving_rl/logs/frozen_eval_log.jsonl
+[CheckpointManager] Updated round_007 frozen_eval_score=0.0000
+[CurriculumManager] Round 7 recorded. Phase=1 | Weights={'easy': 2.25, 'medium': 3.375, 'hard': 4.5}
+
+[Step 3/4] ✓ No drift detected
+
+[Step 4/4] Checkpoint promotion decision...
+  Decision: ROLLBACK — Frozen eval improvement +0.0000 < required 0.01
+[CheckpointManager] ↩ Rolled back to best: round_001
+  ↩ Rolled back to: round_001
+  [GRPO] Loaded LoRA weights from /content/drive/MyDrive/self_improving_rl/checkpoints/adapter_round_001
+  ↩ Restored live model from: /content/drive/MyDrive/self_improving_rl/checkpoints/adapter_round_001
+[CheckpointManager] Pruned files for round_002
+
+────────────────────────────────────────────────────────────
+  Checkpoint Registry Summary
+  Base dir:   /content/drive/MyDrive/self_improving_rl
+  Best:       round_001
+  Current:    round_001
+────────────────────────────────────────────────────────────
+  ID              Train R       KL  FrozenEval  Promoted
+────────────────────────────────────────────────────────────
+  round_001        0.2865   0.0022      0.0000         ✓
+  round_002        0.3912   0.0012      0.0000          
+  round_003        0.4677   0.0024      0.0000          
+  round_004        0.4536   0.0011      0.0000          
+  round_005        0.5690   0.0007      0.0000          
+  round_006        0.4586   0.0027      0.0000          
+  round_007        0.3631   0.0016      0.0000          
+────────────────────────────────────────────────────────────
+
+
+────────────────────────────────────────────────────────────
+  ROUND 8
+────────────────────────────────────────────────────────────
+
+[Step 1/4] Running RL round 8...
+  [GRPO] Loaded LoRA weights from /content/drive/MyDrive/self_improving_rl/checkpoints/adapter_round_001
+  [GRPO] Round 8: sampled 16 tasks {'easy': 6, 'medium': 4, 'hard': 6}
+Filter: 100%
+ 16/16 [00:00<00:00, 427.65 examples/s]
+ [16/30 20:17 < 20:17, 0.01 it/s, Epoch 3.75/8]
+Step	Training Loss
+1	-0.637942
+2	-0.227361
+3	-0.087784
+4	0.030178
+5	-0.058803
+6	0.018204
+7	0.021676
+8	-0.055355
+9	-0.219751
+10	-0.083005
+11	0.358482
+12	-0.170440
+13	-0.124424
+14	0.000010
