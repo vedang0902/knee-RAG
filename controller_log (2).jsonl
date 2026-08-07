@@ -1,0 +1,33 @@
+{"timestamp": "2026-08-03T18:46:15.835156+00:00", "event": "controller_init", "base_dir": "/content/drive/MyDrive/self_improving_rl", "max_rounds": 10}
+{"timestamp": "2026-08-03T18:46:15.867008+00:00", "event": "rl_round_error", "round": 1, "error": "GRPOConfig.__init__() got an unexpected keyword argument 'max_prompt_length'"}
+{"timestamp": "2026-08-03T18:46:15.873715+00:00", "event": "rl_round_error", "round": 2, "error": "GRPOConfig.__init__() got an unexpected keyword argument 'max_prompt_length'"}
+{"timestamp": "2026-08-03T18:46:15.880320+00:00", "event": "rl_round_error", "round": 3, "error": "GRPOConfig.__init__() got an unexpected keyword argument 'max_prompt_length'"}
+{"timestamp": "2026-08-03T18:46:15.886068+00:00", "event": "rl_round_error", "round": 4, "error": "GRPOConfig.__init__() got an unexpected keyword argument 'max_prompt_length'"}
+{"timestamp": "2026-08-03T18:46:15.891328+00:00", "event": "rl_round_error", "round": 5, "error": "GRPOConfig.__init__() got an unexpected keyword argument 'max_prompt_length'"}
+{"timestamp": "2026-08-03T18:46:15.898375+00:00", "event": "rl_round_error", "round": 6, "error": "GRPOConfig.__init__() got an unexpected keyword argument 'max_prompt_length'"}
+{"timestamp": "2026-08-03T18:46:15.904024+00:00", "event": "rl_round_error", "round": 7, "error": "GRPOConfig.__init__() got an unexpected keyword argument 'max_prompt_length'"}
+{"timestamp": "2026-08-03T18:46:15.909847+00:00", "event": "rl_round_error", "round": 8, "error": "GRPOConfig.__init__() got an unexpected keyword argument 'max_prompt_length'"}
+{"timestamp": "2026-08-03T18:46:15.917030+00:00", "event": "rl_round_error", "round": 9, "error": "GRPOConfig.__init__() got an unexpected keyword argument 'max_prompt_length'"}
+{"timestamp": "2026-08-03T18:46:15.922782+00:00", "event": "rl_round_error", "round": 10, "error": "GRPOConfig.__init__() got an unexpected keyword argument 'max_prompt_length'"}
+{"timestamp": "2026-08-03T19:05:18.203362+00:00", "event": "controller_init", "base_dir": "/content/drive/MyDrive/self_improving_rl", "max_rounds": 10}
+{"timestamp": "2026-08-03T19:05:18.212084+00:00", "event": "rl_round_error", "round": 1, "error": "GRPOConfig.__init__() got an unexpected keyword argument 'max_prompt_length'"}
+{"timestamp": "2026-08-03T19:05:18.217647+00:00", "event": "rl_round_error", "round": 2, "error": "GRPOConfig.__init__() got an unexpected keyword argument 'max_prompt_length'"}
+{"timestamp": "2026-08-03T19:05:18.223837+00:00", "event": "rl_round_error", "round": 3, "error": "GRPOConfig.__init__() got an unexpected keyword argument 'max_prompt_length'"}
+{"timestamp": "2026-08-03T19:05:18.240181+00:00", "event": "rl_round_error", "round": 4, "error": "GRPOConfig.__init__() got an unexpected keyword argument 'max_prompt_length'"}
+{"timestamp": "2026-08-03T19:05:18.246075+00:00", "event": "rl_round_error", "round": 5, "error": "GRPOConfig.__init__() got an unexpected keyword argument 'max_prompt_length'"}
+{"timestamp": "2026-08-03T19:05:18.251271+00:00", "event": "rl_round_error", "round": 6, "error": "GRPOConfig.__init__() got an unexpected keyword argument 'max_prompt_length'"}
+{"timestamp": "2026-08-03T19:05:18.257020+00:00", "event": "rl_round_error", "round": 7, "error": "GRPOConfig.__init__() got an unexpected keyword argument 'max_prompt_length'"}
+{"timestamp": "2026-08-03T19:05:18.262027+00:00", "event": "rl_round_error", "round": 8, "error": "GRPOConfig.__init__() got an unexpected keyword argument 'max_prompt_length'"}
+{"timestamp": "2026-08-03T19:05:18.267493+00:00", "event": "rl_round_error", "round": 9, "error": "GRPOConfig.__init__() got an unexpected keyword argument 'max_prompt_length'"}
+{"timestamp": "2026-08-03T19:05:18.273099+00:00", "event": "rl_round_error", "round": 10, "error": "GRPOConfig.__init__() got an unexpected keyword argument 'max_prompt_length'"}
+{"timestamp": "2026-08-04T16:37:20.484728+00:00", "event": "controller_init", "base_dir": "/content/drive/MyDrive/self_improving_rl", "max_rounds": 10}
+{"timestamp": "2026-08-04T16:38:52.819212+00:00", "event": "rl_round_error", "round": 1, "error": "\"_amp_foreach_non_finite_check_and_unscale_cuda\" not implemented for 'BFloat16'"}
+{"timestamp": "2026-08-04T16:40:24.158103+00:00", "event": "rl_round_error", "round": 2, "error": "\"_amp_foreach_non_finite_check_and_unscale_cuda\" not implemented for 'BFloat16'"}
+{"timestamp": "2026-08-04T16:41:59.889723+00:00", "event": "rl_round_error", "round": 3, "error": "\"_amp_foreach_non_finite_check_and_unscale_cuda\" not implemented for 'BFloat16'"}
+{"timestamp": "2026-08-04T16:43:34.696794+00:00", "event": "rl_round_error", "round": 4, "error": "\"_amp_foreach_non_finite_check_and_unscale_cuda\" not implemented for 'BFloat16'"}
+{"timestamp": "2026-08-04T16:45:12.098411+00:00", "event": "rl_round_error", "round": 5, "error": "\"_amp_foreach_non_finite_check_and_unscale_cuda\" not implemented for 'BFloat16'"}
+{"timestamp": "2026-08-04T16:46:50.842746+00:00", "event": "rl_round_error", "round": 6, "error": "\"_amp_foreach_non_finite_check_and_unscale_cuda\" not implemented for 'BFloat16'"}
+{"timestamp": "2026-08-04T16:48:22.026083+00:00", "event": "rl_round_error", "round": 7, "error": "\"_amp_foreach_non_finite_check_and_unscale_cuda\" not implemented for 'BFloat16'"}
+{"timestamp": "2026-08-04T16:49:57.745186+00:00", "event": "rl_round_error", "round": 8, "error": "\"_amp_foreach_non_finite_check_and_unscale_cuda\" not implemented for 'BFloat16'"}
+{"timestamp": "2026-08-04T16:51:33.706223+00:00", "event": "rl_round_error", "round": 9, "error": "\"_amp_foreach_non_finite_check_and_unscale_cuda\" not implemented for 'BFloat16'"}
+{"timestamp": "2026-08-04T16:53:08.734369+00:00", "event": "rl_round_error", "round": 10, "error": "\"_amp_foreach_non_finite_check_and_unscale_cuda\" not implemented for 'BFloat16'"}

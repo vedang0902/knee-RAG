@@ -537,7 +537,7 @@ def reward_fn(completions, **kwargs) -> list:
 DEFAULT_GRPO_CONFIG = {
     "num_generations":             4,      # GRPO group size (advantage baseline)
     "max_completion_length":       256,
-    "max_prompt_length":           512,
+    # max_prompt_length removed in TRL v0.28.0 — filter dataset before training instead
     "learning_rate":               1e-5,
     "beta":                        0.04,   # KL penalty coefficient
     "per_device_train_batch_size": 4,      # must be divisible by num_generations
@@ -547,7 +547,9 @@ DEFAULT_GRPO_CONFIG = {
     "save_strategy":               "no",   # we save the adapter ourselves
     "report_to":                   [],
     "bf16":                        False,  # T4 has no bf16; set True on A100+
-    "fp16":                        True,
+    "fp16":                        False,  # Gemma 4 native dtype is bf16; fp16 AMP
+                                           # GradScaler crashes on T4 with bf16 tensors.
+                                           # 4-bit quant handles memory — AMP not needed.
 }
 
 
@@ -646,6 +648,16 @@ def make_grpo_round_fn(
 
         dataset = Dataset.from_dict({"prompt": prompts})
 
+        # Filter out prompts that exceed the desired max prompt length.
+        # TRL v0.28+ removed GRPOConfig.max_prompt_length; pre-filtering is
+        # now the caller's responsibility.
+        max_prompt_len = cfg.pop("max_prompt_length", 512)
+        dataset = dataset.filter(
+            lambda x: len(tokenizer(x["prompt"], add_special_tokens=False)["input_ids"]) <= max_prompt_len
+        )
+        if verbose and len(dataset) < len(prompts):
+            print(f"  [GRPO] Filtered {len(prompts) - len(dataset)} prompts exceeding {max_prompt_len} tokens.")
+
         # 3. Configure and run GRPO
         out_dir = os.path.join(base_dir, "checkpoints", f"_grpo_tmp_round_{round_number:03d}")
         args = GRPOConfig(output_dir=out_dir, **cfg)
@@ -700,6 +712,9 @@ def make_generate_fix_fn(model, tokenizer, max_new_tokens: int = 256,
     import torch
 
     def generate_fix(prompt: str) -> str:
+        # Ensure inference mode — training may have left the model in train().
+        model.eval()
+
         messages = [{"role": "user", "content": prompt}]
         inputs = tokenizer.apply_chat_template(
             messages,
@@ -714,6 +729,12 @@ def make_generate_fix_fn(model, tokenizer, max_new_tokens: int = 256,
         if attn is not None:
             attn = attn.to(device)
 
+        # Use a safe pad_token_id fallback — None causes errors in some
+        # transformers versions when do_sample=True.
+        pad_id = tokenizer.pad_token_id
+        if pad_id is None:
+            pad_id = tokenizer.eos_token_id
+
         with torch.no_grad():
             out = model.generate(
                 input_ids=input_ids,
@@ -722,7 +743,7 @@ def make_generate_fix_fn(model, tokenizer, max_new_tokens: int = 256,
                 temperature=temperature,
                 do_sample=True,
                 top_p=0.9,
-                pad_token_id=tokenizer.pad_token_id,
+                pad_token_id=pad_id,
             )
         return tokenizer.decode(out[0][input_ids.shape[1]:], skip_special_tokens=True)
 

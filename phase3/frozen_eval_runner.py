@@ -183,6 +183,37 @@ class FrozenEvalRunner:
             "tasks_total":  int,
         }
         """
+        # Free GPU memory left over from training before running inference.
+        if self.generate_fix_fn is not None:
+            try:
+                import torch
+                if torch.cuda.is_available():
+                    torch.cuda.empty_cache()
+                    if verbose:
+                        free_gb = torch.cuda.mem_get_info()[0] / 1e9
+                        print(f"[FrozenEvalRunner] GPU memory free before eval: {free_gb:.2f} GB")
+            except Exception:
+                pass
+
+            # Smoke-test: one generation call before the eval loop so that
+            # any crash (OOM, CUDA error, etc.) is immediately visible.
+            if verbose:
+                print("[FrozenEvalRunner] Smoke-testing generate_fix_fn on task 0...")
+            try:
+                _smoke_prompt = self._build_prompt(self.tasks[0])
+                _smoke_raw    = self.generate_fix_fn(_smoke_prompt)
+                _smoke_code   = _extract_code(_smoke_raw)
+                print(f"[FrozenEvalRunner] Smoke-test raw output (first 300 chars):\n"
+                      f"{repr(_smoke_raw[:300])}")
+                print(f"[FrozenEvalRunner] Extracted code (first 200 chars):\n"
+                      f"{repr(_smoke_code[:200])}")
+            except Exception as _e:
+                import traceback
+                print(f"[FrozenEvalRunner] SMOKE-TEST FAILED — generate_fix_fn raised:\n"
+                      f"{traceback.format_exc()}")
+                print("[FrozenEvalRunner] All frozen eval tasks will return reward=0. "
+                      "Fix generate_fix_fn before continuing.")
+
         if verbose:
             print(f"\n[FrozenEvalRunner] Running {len(self.tasks)} frozen eval tasks...")
 
@@ -197,11 +228,14 @@ class FrozenEvalRunner:
                 fixed_code = self._get_fixed_code(task)
                 result     = _verify(fixed_code, task)
             except Exception as e:
+                import traceback
                 result = {
                     "compiles": False, "tests_passed": 0, "tests_total": 0,
                     "test_pass_rate": 0.0, "reward": 0.0,
-                    "stdout": "", "stderr": str(e),
+                    "stdout": "", "stderr": traceback.format_exc(),
                 }
+                if verbose:
+                    print(f"EXCEPTION: {e}")
 
             diff = task["difficulty"]
             by_difficulty[diff]["rewards"].append(result["reward"])
@@ -216,6 +250,7 @@ class FrozenEvalRunner:
                 "tests_passed": result["tests_passed"],
                 "tests_total":  result["tests_total"],
                 "compiles":     result["compiles"],
+                "stderr":       result.get("stderr", "")[:500],  # first 500 chars for diagnosis
             })
 
             if verbose:

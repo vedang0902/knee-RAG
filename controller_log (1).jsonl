@@ -1,0 +1,22 @@
+{"timestamp": "2026-08-03T18:46:15.835156+00:00", "event": "controller_init", "base_dir": "/content/drive/MyDrive/self_improving_rl", "max_rounds": 10}
+{"timestamp": "2026-08-03T18:46:15.867008+00:00", "event": "rl_round_error", "round": 1, "error": "GRPOConfig.__init__() got an unexpected keyword argument 'max_prompt_length'"}
+{"timestamp": "2026-08-03T18:46:15.873715+00:00", "event": "rl_round_error", "round": 2, "error": "GRPOConfig.__init__() got an unexpected keyword argument 'max_prompt_length'"}
+{"timestamp": "2026-08-03T18:46:15.880320+00:00", "event": "rl_round_error", "round": 3, "error": "GRPOConfig.__init__() got an unexpected keyword argument 'max_prompt_length'"}
+{"timestamp": "2026-08-03T18:46:15.886068+00:00", "event": "rl_round_error", "round": 4, "error": "GRPOConfig.__init__() got an unexpected keyword argument 'max_prompt_length'"}
+{"timestamp": "2026-08-03T18:46:15.891328+00:00", "event": "rl_round_error", "round": 5, "error": "GRPOConfig.__init__() got an unexpected keyword argument 'max_prompt_length'"}
+{"timestamp": "2026-08-03T18:46:15.898375+00:00", "event": "rl_round_error", "round": 6, "error": "GRPOConfig.__init__() got an unexpected keyword argument 'max_prompt_length'"}
+{"timestamp": "2026-08-03T18:46:15.904024+00:00", "event": "rl_round_error", "round": 7, "error": "GRPOConfig.__init__() got an unexpected keyword argument 'max_prompt_length'"}
+{"timestamp": "2026-08-03T18:46:15.909847+00:00", "event": "rl_round_error", "round": 8, "error": "GRPOConfig.__init__() got an unexpected keyword argument 'max_prompt_length'"}
+{"timestamp": "2026-08-03T18:46:15.917030+00:00", "event": "rl_round_error", "round": 9, "error": "GRPOConfig.__init__() got an unexpected keyword argument 'max_prompt_length'"}
+{"timestamp": "2026-08-03T18:46:15.922782+00:00", "event": "rl_round_error", "round": 10, "error": "GRPOConfig.__init__() got an unexpected keyword argument 'max_prompt_length'"}
+{"timestamp": "2026-08-03T19:05:18.203362+00:00", "event": "controller_init", "base_dir": "/content/drive/MyDrive/self_improving_rl", "max_rounds": 10}
+{"timestamp": "2026-08-03T19:05:18.212084+00:00", "event": "rl_round_error", "round": 1, "error": "GRPOConfig.__init__() got an unexpected keyword argument 'max_prompt_length'"}
+{"timestamp": "2026-08-03T19:05:18.217647+00:00", "event": "rl_round_error", "round": 2, "error": "GRPOConfig.__init__() got an unexpected keyword argument 'max_prompt_length'"}
+{"timestamp": "2026-08-03T19:05:18.223837+00:00", "event": "rl_round_error", "round": 3, "error": "GRPOConfig.__init__() got an unexpected keyword argument 'max_prompt_length'"}
+{"timestamp": "2026-08-03T19:05:18.240181+00:00", "event": "rl_round_error", "round": 4, "error": "GRPOConfig.__init__() got an unexpected keyword argument 'max_prompt_length'"}
+{"timestamp": "2026-08-03T19:05:18.246075+00:00", "event": "rl_round_error", "round": 5, "error": "GRPOConfig.__init__() got an unexpected keyword argument 'max_prompt_length'"}
+{"timestamp": "2026-08-03T19:05:18.251271+00:00", "event": "rl_round_error", "round": 6, "error": "GRPOConfig.__init__() got an unexpected keyword argument 'max_prompt_length'"}
+{"timestamp": "2026-08-03T19:05:18.257020+00:00", "event": "rl_round_error", "round": 7, "error": "GRPOConfig.__init__() got an unexpected keyword argument 'max_prompt_length'"}
+{"timestamp": "2026-08-03T19:05:18.262027+00:00", "event": "rl_round_error", "round": 8, "error": "GRPOConfig.__init__() got an unexpected keyword argument 'max_prompt_length'"}
+{"timestamp": "2026-08-03T19:05:18.267493+00:00", "event": "rl_round_error", "round": 9, "error": "GRPOConfig.__init__() got an unexpected keyword argument 'max_prompt_length'"}
+{"timestamp": "2026-08-03T19:05:18.273099+00:00", "event": "rl_round_error", "round": 10, "error": "GRPOConfig.__init__() got an unexpected keyword argument 'max_prompt_length'"}
